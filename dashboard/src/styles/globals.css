@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
+}
+
+@theme {
+	--breakpoint-3xl: 1800px;
+
+	--color-popover: rgba(28, 28, 32, 0.95);
+	--color-pane: oklch(13% 0.005 285.82);
+
+	--color-surface-0: #0a0a0c;
+	--color-surface-1: #111116;
+	--color-surface-2: #18181f;
+	--color-surface-3: #222229;
+
+	--color-accent: #e8002d;
+	--color-accent-muted: rgba(232, 0, 45, 0.1);
+}
+
+@layer utilities {
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+
+	.no-scrollbar {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+
+	/* Team color left bar on driver rows */
+	.driver-row-accent {
+		position: relative;
+	}
+	.driver-row-accent::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 4px;
+		bottom: 4px;
+		width: 3px;
+		border-radius: 999px;
+		background-color: var(--driver-team-color, #3f3f46);
+	}
+}
+
+.pulse-loading-spinner {
+	animation: pulse-loading 1.2s cubic-bezier(0.52, 0.6, 0.25, 0.99) infinite;
+}
+
+@keyframes pulse-loading {
+	0% { r: 0; opacity: 1; }
+	100% { r: 11px; opacity: 0; }
+}
